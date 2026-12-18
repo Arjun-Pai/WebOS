@@ -1,229 +1,238 @@
 <!DOCTYPE html>
 <html>
-<body
-  style="
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
-    height: 100vh;
-    background-color: #c9ffcf;
-    background-image: url(./mac_os.png);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    margin: 0px;
-  "
->
-  <div
-    style="
-      position: fixed;
-      inset: 0;
-      background-color: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 0;
-      pointer-events: none;
-    "
-  ></div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>PaiOS</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
 
-  <div
-    id="welcome"
+  <body
     style="
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      display: flex;
-      flex-direction: column;
-      border-radius: 16px;
-      position: absolute;
-      top: calc(50% - 110px);
-      left: calc(50% - 196px);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      background-color: rgba(0, 0, 0, 0.15);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-      z-index: 1;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+      height: 100vh;
+      background-color: #c9ffcf;
+      background-image: url(./mac_os.png);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0px;
     "
   >
-    <div
-      id="welcomeheader"
-      style="
-        width: 100%;
-        display: flex;
-        align-items: center;
-        cursor: move;
-        justify-content: center;
-        margin-top: 8px;
-      "
-    >
-      <p style="margin: 0px; color: #fff; font-weight: 500;">Welcome</p>
-    </div>
+    <!-- Background tint -->
     <div
       style="
-        background-color: rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        margin: 6px;
-        border-radius: 12px;
-        width: 360px;
-        padding: 16px;
-        text-align: center;
-        color: #111;
+        position: fixed;
+        inset: 0;
+        background-color: var(--tint);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        z-index: 0;
+        pointer-events: none;
       "
-    >
-      <h1
-        style="
-          padding: 4px 12px;
-          margin: 4px;
-          background-color: #000;
-          color: #fff;
-          border-radius: 16px;
-          display: inline-block;
-        "
+    ></div>
+
+    <!-- Top bar -->
+    <div class="topbar" id="top">
+      <p
+        id="welcomeopen"
+        class="pill"
+        style="font-weight: 700; cursor: pointer; user-select: none"
       >
         PaiOS
-      </h1>
-      <h1 style="margin: 4px;">Welcome to my PaiOS</h1>
-      <h2 style="margin: 4px;">Introduction</h2>
-      <p style="margin: 0px;">
-        Hello world!
       </p>
+      <p id="live-time" class="pill"></p>
     </div>
-  </div>
 
-  <div
-    style="
-      position: fixed;
-      top: 64px;
-      right: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 170px;
-      z-index: 1;
-    "
-  >
+    <!-- Widgets -->
     <div
       style="
-        background-color: rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-radius: 18px;
-        padding: 12px 14px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-        color: #111;
+        position: fixed;
+        top: calc(var(--topbar-height) + 16px);
+        right: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 170px;
+        z-index: 1;
       "
     >
-      <p
-        id="widget-day"
-        style="
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          opacity: 0.6;
-          margin: 0 0 4px 0;
-        "
-      >
-        DAY
-      </p>
-      <p
-        id="widget-date"
-        style="
-          font-size: 20px;
-          font-weight: 600;
-          margin: 0px;
-        "
-      >
-        --
-      </p>
-      <p
-        style="
-          font-size: 12px;
-          opacity: 0.8;
-          margin: 2px 0 0 0;
-        "
-      >
-        No events today
-      </p>
+      <div class="widget">
+        <p
+          id="widget-day"
+          style="
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin: 0 0 4px 0;
+          "
+        >
+          DAY
+        </p>
+        <p id="widget-date" style="font-size: 20px; font-weight: 600; margin: 0px">
+          --
+        </p>
+        <p style="font-size: 12px; opacity: 0.8; margin: 2px 0 0 0">
+          No events today
+        </p>
+      </div>
+
+      <div class="widget">
+        <p
+          style="
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin: 0 0 4px 0;
+          "
+        >
+          Weather
+        </p>
+        <p style="font-size: 20px; font-weight: 600; margin: 0px">24°C</p>
+        <p style="font-size: 12px; opacity: 0.8; margin: 2px 0 0 0">
+          Partly Cloudy
+        </p>
+      </div>
     </div>
 
+    <!-- Desktop apps -->
     <div
+      id="desktopApps"
       style="
-        background-color: rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-radius: 18px;
-        padding: 12px 14px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-        color: #111;
+        position: relative;
+        z-index: 1;
+        padding: calc(var(--topbar-height) + 16px) 16px 0 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       "
     >
-      <p
-        style="
-          font-size: 11px;
-          font-weight: 700;
-          text-transform: uppercase;
-          opacity: 0.6;
-          margin: 0 0 4px 0;
-        "
-      >
-        Weather
-      </p>
-      <p
-        style="
-          font-size: 20px;
-          font-weight: 600;
-          margin: 0px;
-        "
-      >
-        24°C
-      </p>
-      <p
-        style="
-          font-size: 12px;
-          opacity: 0.8;
-          margin: 2px 0 0 0;
-        "
-      >
-        Partly Cloudy
-      </p>
+      <div class="appicon" id="settingsopen">
+        <img src="icon.png" />
+        <p>Settings</p>
+      </div>
+
+      <div class="appicon" id="notesopen">
+        <img src="notes.png" />
+        <p>Notes</p>
+      </div>
     </div>
-  </div>
 
-  <div
-    style="
-      position: absolute;
-      width: 100%;
-      display: flex;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      background-color: rgba(0, 0, 0, 0.25);
-      color: #fff;
-      justify-content: space-between;
-      gap: 32px;
-      z-index: 2;
-    "
-  >
-    <p
-      style="
-        margin-left: 16px;
-        font-weight: 700;
-        background-color: rgba(255, 255, 255, 0.125);
-        padding: 4px 12px;
-        border-radius: 16px;
-      "
+    <!-- Welcome window -->
+    <div
+      class="window"
+      id="welcome"
+      style="top: calc(50% - 110px); left: calc(50% - 196px); z-index: 1"
     >
-      PaiOS
-    </p>
-    <p
-      id="live-time"
-      style="
-        margin-right: 16px;
-        background-color: rgba(255, 255, 255, 0.125);
-        padding: 4px 12px;
-        border-radius: 16px;
-      "
-    >
-    </p>
-  </div>
+      <div class="windowheader" id="welcomeheader">
+        <div class="dots">
+          <span class="dot close" id="welcomeclose"></span>
+          <span class="dot minimize" id="welcomeminimize"></span>
+          <span class="dot maximize" id="welcomemaximize"></span>
+        </div>
+        <p class="headertext">Welcome</p>
+      </div>
 
-  <script src="script.js"></script>
-</body>
+      <div
+        class="windowcontent"
+        id="welcomecontent"
+        style="width: 360px; height: auto; text-align: center"
+      >
+        <h1
+          style="
+            padding: 4px 12px;
+            margin: 4px;
+            background-color: var(--text);
+            color: var(--panel);
+            border-radius: 16px;
+            display: inline-block;
+          "
+        >
+          PaiOS
+        </h1>
+        <h1 style="margin: 4px">Welcome to my PaiOS</h1>
+        <h2 style="margin: 4px">Introduction</h2>
+        <p style="margin: 0px">Hello world!</p>
+      </div>
+    </div>
+
+    <!-- Notes window -->
+    <div
+      class="window"
+      id="notes"
+      style="display: none; top: calc(50% - 240px); left: calc(50% - 286px); z-index: 1"
+    >
+      <div class="windowheader" id="notesheader">
+        <div class="dots">
+          <span class="dot close" id="notesclose"></span>
+        </div>
+        <p class="headertext">Notes</p>
+      </div>
+
+      <div class="windowcontent" style="display: flex; font-family: Courier, monospace">
+        <div class="notecolumn">
+          <div class="row">
+            <button class="btn" id="newnote">+ New</button>
+            <button class="btn" id="deletenote">Delete</button>
+          </div>
+          <div class="sidebar" id="sidebar"></div>
+        </div>
+        <div class="notebody" id="notecontent" contenteditable="true"></div>
+      </div>
+    </div>
+
+    <!-- Settings window -->
+    <div
+      class="window"
+      id="settings"
+      style="display: none; top: calc(50% - 220px); left: calc(50% - 250px); z-index: 1"
+    >
+      <div class="windowheader" id="settingsheader">
+        <div class="dots">
+          <span class="dot close" id="settingsclose"></span>
+        </div>
+        <p class="headertext">Settings</p>
+      </div>
+
+      <div class="windowcontent">
+        <h3 class="settingtitle">Appearance</h3>
+        <div class="row">
+          <button class="btn" id="modelight">Light</button>
+          <button class="btn" id="modedark">Dark</button>
+        </div>
+        <p class="hint">Switching mode resets your custom colours.</p>
+
+        <h3 class="settingtitle">Colours</h3>
+        <div class="colorgrid">
+          <label class="colorfield"><input type="color" data-color="bar" />Top bar</label>
+          <label class="colorfield"><input type="color" data-color="bar-text" />Top bar text</label>
+          <label class="colorfield"><input type="color" data-color="window" />Window frame</label>
+          <label class="colorfield"><input type="color" data-color="window-text" />Window title</label>
+          <label class="colorfield"><input type="color" data-color="panel" />Panels</label>
+          <label class="colorfield"><input type="color" data-color="text" />Panel text</label>
+          <label class="colorfield"><input type="color" data-color="accent" />Accent</label>
+          <label class="colorfield"><input type="color" data-color="label" />Desktop labels</label>
+        </div>
+        <button class="btn" id="resetcolors">Reset colours</button>
+
+        <h3 class="settingtitle">Account</h3>
+        <p style="margin: 0 0 8px 0">
+          Signed in as <strong id="currentuser">guest</strong>
+        </p>
+        <input class="textfield" id="loginuser" placeholder="Username" autocomplete="off" />
+        <input class="textfield" id="loginpass" type="password" placeholder="Password" autocomplete="off" />
+        <div class="row">
+          <button class="btn primary" id="signin">Sign in</button>
+          <button class="btn" id="signup">Create account</button>
+          <button class="btn" id="signout">Sign out</button>
+        </div>
+        <p class="hint" id="accountmsg"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>

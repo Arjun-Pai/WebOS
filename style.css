@@ -1,0 +1,329 @@
+/* ---------- Theme variables (JS overrides the colours) ---------- */
+
+:root {
+  --bar: #ffffff;
+  --bar-text: #111111;
+  --window: #ffffff;
+  --window-text: #111111;
+  --panel: #ffffff;
+  --text: #111111;
+  --accent: #007aff;
+  --label: #ffffff;
+  --tint: rgba(255, 255, 255, 0.12);
+  --topbar-height: 40px;
+}
+
+:root[data-mode="dark"] {
+  --tint: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-height);
+  box-sizing: border-box;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background-color: color-mix(in srgb, var(--bar) 55%, transparent);
+  color: var(--bar-text);
+  z-index: 2;
+}
+
+.pill {
+  margin: 0px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background-color: color-mix(in srgb, var(--bar-text) 12%, transparent);
+}
+
+/* ---------- Widgets ---------- */
+
+.widget {
+  background-color: color-mix(in srgb, var(--panel) 75%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  color: var(--text);
+}
+
+/* ---------- Desktop icons ---------- */
+
+.appicon {
+  text-align: center;
+  padding: 12px;
+  border-radius: 16px;
+  width: fit-content;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 0 8px black);
+}
+
+.appicon.selected {
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.appicon img,
+.appicon .emoji {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  margin: 0 auto 4px auto;
+}
+
+.appicon .emoji {
+  background-color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.appicon p {
+  margin: 0px;
+  color: var(--label);
+}
+
+/* ---------- Windows ---------- */
+
+.window {
+  border: 1px solid color-mix(in srgb, var(--window-text) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  position: absolute;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: color-mix(in srgb, var(--window) 35%, transparent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.windowheader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.windowheader:active {
+  cursor: grabbing;
+}
+
+.headertext {
+  margin: 0px;
+  color: var(--window-text);
+  font-weight: 500;
+}
+
+.dots {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dot.close {
+  background-color: #ff5f56;
+}
+
+.dot.minimize {
+  background-color: #ffbd2e;
+}
+
+.dot.maximize {
+  background-color: #27c93f;
+}
+
+.windowcontent {
+  background-color: color-mix(in srgb, var(--panel) 75%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  margin: 6px;
+  border-radius: 12px;
+  width: 520px;
+  height: 480px;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* ---------- Loading screen (added to every window when it opens) ---------- */
+
+.loading {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--panel);
+  color: var(--text);
+  z-index: 10;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Notes app ---------- */
+
+.notecolumn {
+  width: 140px;
+  flex-shrink: 0;
+  margin-right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.sidebaritem {
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.sidebaritem.selected {
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.notebody {
+  flex: 1;
+  overflow-y: auto;
+  outline: none;
+}
+
+.notebody:empty::before {
+  content: "Start typing...";
+  opacity: 0.5;
+}
+
+.notebody blockquote {
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+  margin: 16px 0px;
+  padding: 16px;
+  border-radius: 16px;
+}
+
+/* ---------- Settings app ---------- */
+
+.settingtitle {
+  margin: 20px 0 8px 0;
+  font-size: 15px;
+}
+
+.settingtitle:first-child {
+  margin-top: 0px;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 6px 0 0 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font: inherit;
+  color: var(--text);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.btn.active,
+.btn.primary {
+  background-color: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.colorgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+
+.colorfield {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.colorfield input {
+  width: 36px;
+  height: 28px;
+  padding: 0px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.textfield {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+  background-color: color-mix(in srgb, var(--text) 8%, transparent);
+}
